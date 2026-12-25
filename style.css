@@ -1,5 +1,10 @@
 * { box-sizing: border-box; }
 
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
 body {
   max-width: 1000px;
   margin: 40px auto;
@@ -25,16 +30,48 @@ section { margin-bottom: 35px; }
 h2 { font-size: 1.4rem; border-bottom: 1px solid #ccc; padding-bottom: 4px; margin-bottom: 10px; }
 h3 { font-size: 1rem; margin-bottom: 6px; }
 .scroll-hint { display: none; }
-.table-wrap { overflow-x: auto; }
-table { width: 100%; min-width: 750px; border-collapse: collapse; table-layout: fixed; margin: 10px 0; }
-.week-col { width: 7%; }
-.date-col { width: 10%; }
-.lecture-col { width: 25%; }
-.readings-col { width: 12%; }
-.activity-col { width: 46%; }
-.applications-table .lecture-col { width: 71%; }
-th, td { border: 1px solid #ccc; padding: 8px; text-align: left; vertical-align: top; overflow-wrap: break-word; }
+.table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior-x: contain;
+  touch-action: pan-x pan-y pinch-zoom;
+}
+table { width: 100%; min-width: 0; border-collapse: collapse; table-layout: fixed; margin: 10px 0; }
+.week-col { width: 11%; }
+.date-col { width: 14%; }
+.lecture-col { width: 47%; }
+.others-col { width: 28%; }
+th, td {
+  border: 1px solid #ccc;
+  padding: 8px;
+  text-align: left;
+  vertical-align: top;
+  min-width: 0;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  word-break: normal;
+  hyphens: auto;
+  line-height: 1.35;
+}
 .schedule-table td { vertical-align: middle; }
+.schedule-table th:nth-child(2),
+.schedule-table td:nth-child(2) {
+  white-space: nowrap;
+  overflow-wrap: normal;
+}
+@media (max-width: 600px) {
+  th, td { padding: 3px; }
+  .schedule-table { font-size: .75rem; line-height: 1.25; }
+  .schedule-table th,
+  .schedule-table td {
+    overflow-wrap: anywhere;
+  }
+  .schedule-table th:nth-child(1),
+  .schedule-table td:nth-child(1) {
+    white-space: normal;
+  }
+}
 .schedule-table tr[data-week-start] > td:first-child { text-align: center; }
 thead th, .part-row th { background: #f0f0f0; }
 .quiz-row { font-weight: bold; }
@@ -44,8 +81,18 @@ td.no-class { background: #e2e2e2; }
 .current-week-label { display: block; font-size: .75rem; font-weight: bold; }
 footer { border-top: 1px solid #ccc; padding-top: 15px; font-size: .9rem; }
 footer p { margin: 0; }
+@media (max-width: 768px) {
+  body { margin: 24px auto; padding: 0 16px; }
+  table { width: 100%; min-width: 0; }
+  th, td { padding: 6px; }
+  .schedule-table { font-size: .875rem; }
+}
 @media (max-width: 600px) {
-  body { margin: 20px auto; }
-  h1 { font-size: 1.5rem; }
+  body { margin: 16px auto; padding: 0 10px; }
+  h1 { font-size: 1.35rem; }
+  h2 { font-size: 1.25rem; }
+  table { width: 760px; min-width: 760px; }
+  th, td { padding: 6px; }
+  .schedule-table { font-size: .875rem; line-height: 1.35; }
   .scroll-hint { display: block; font-size: .9rem; }
 }
