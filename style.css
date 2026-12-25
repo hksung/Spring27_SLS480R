@@ -72,9 +72,9 @@ th, td {
     white-space: normal;
   }
 }
-.schedule-table tr[data-week-start] > td:first-child { text-align: center; }
 thead th, .part-row th { background: #f0f0f0; }
 .quiz-row { font-weight: bold; }
+.quiz-row[data-week-start] > td:first-child { font-weight: normal; }
 .quiz-row td:not([rowspan]) { color: #0752a2; }
 .current-week td { background: #fff4c2; }
 td.no-class { background: #e2e2e2; }
