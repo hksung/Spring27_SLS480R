@@ -91,16 +91,16 @@ footer p { margin: 0; }
   body { margin: 16px auto; padding: 0 10px; }
   h1 { font-size: 1.35rem; }
   h2 { font-size: 1.25rem; }
-  table { width: 760px; min-width: 760px; }
-  th, td { padding: 6px; }
-  .schedule-table { font-size: .875rem; line-height: 1.35; }
+  table { width: 100%; min-width: 0; }
+  th, td { padding: 4px; }
+  .schedule-table { font-size: .75rem; line-height: 1.25; }
   .scroll-hint { display: block; font-size: .9rem; }
   .schedule-table th:nth-child(4),
   .schedule-table td:nth-child(4),
   .others-col {
     display: none;
   }
-  .week-col { width: 16%; }
-  .date-col { width: 20%; }
-  .lecture-col { width: 64%; }
+  .week-col { width: 18%; }
+  .date-col { width: 24%; }
+  .lecture-col { width: 58%; }
 }
