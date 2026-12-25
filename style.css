@@ -91,23 +91,12 @@ footer p { margin: 0; }
   body { margin: 16px auto; padding: 0 10px; }
   h1 { font-size: 1.35rem; }
   h2 { font-size: 1.25rem; }
-  table { width: 100%; min-width: 100%; table-layout: fixed; }
-  th, td { padding: 5px; }
-  .schedule-table { font-size: .8125rem; line-height: 1.3; }
+  table { width: 760px; min-width: 760px; table-layout: fixed; }
+  th, td { padding: 6px; }
+  .schedule-table { font-size: .875rem; line-height: 1.35; }
   .scroll-hint { display: block; font-size: .9rem; }
-  .schedule-table th:nth-child(4),
-  .schedule-table td:nth-child(4),
-  .others-col {
-    display: none;
-    width: 0 !important;
-    min-width: 0 !important;
-    max-width: 0 !important;
-    padding: 0 !important;
-    border: 0 !important;
-    visibility: hidden;
-    overflow: hidden;
-  }
-  .week-col { width: 16%; }
-  .date-col { width: 22%; }
-  .lecture-col { width: 62%; }
+  .week-col { width: 11%; }
+  .date-col { width: 14%; }
+  .lecture-col { width: 47%; }
+  .others-col { width: 28%; }
 }
